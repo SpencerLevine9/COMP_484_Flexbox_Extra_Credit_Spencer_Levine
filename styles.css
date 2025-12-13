@@ -144,7 +144,7 @@ header {
 
 /* Title takes space */
 header h1 {
-  flex: 1 1 260px;
+  flex: 0 1 auto;
 }
 
 /* Nav spans full width by default (good for small screens) */
@@ -180,6 +180,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  margin-top: 1.25rem;
 }
 
 /* SMALL (phones) */
