@@ -113,9 +113,10 @@ blockquote {
 	margin-right: 10px;
 }
 
+/* ------------------------ */
 /* FlexBox Extra Credit */ 
-
-.header-art { /* CSS class for header images  on each page*/
+/* ------------------------ */
+.header-art { /* .header-art positons my header image depending on the size of the window for the flexbox */
 	width: 100%;
 	height: auto;
 	border-radius: 8px;
@@ -129,36 +130,48 @@ blockquote {
 
 body {
   /* Make the page responsive instead of hard 80% */
+  /* Create a flexible page width that adapts to screen size. */
   width: min(92%, 1100px);
   margin: 0 auto;
 }
 
 /* Header becomes a flex container */
+/* Make the header responsive and adaptable instead of rigid. */
 header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  display: flex;	/* turns the header into a flex container */
+  flex-wrap: wrap;	/* allows items to move to the next row on small screens */
+  align-items: center;	/* vertically aligns items (title, nav, image) */
+  justify-content: space-between;	/* pushes items apart across the header */
+  gap: 1rem;	/* space between items */
 }
 
 /* Title takes space */
+/* Keep the title at its natural size, don’t let it take over the whole header, but allow it to shrink a bit when needed. */
 header h1 {
-  flex: 0 1 auto;
+  flex: 0 1 auto;	/* flex-grow: 0 is Don’t grow, If there’s extra space in the header row, the <h1> will not stretch to fill it*/ 
+					/* flex-shrink: 1 is You’re allowed to shrink. If the screen gets smaller and space is tight, 
+					the <h1> text is allowed to compress (so the layout doesn’t overflow). */
+					/* flex-basis: auto is Start from your natural size.
+					The base size is the <h1>’s content width (its text), not some fixed number */ 
 }
 
 /* Nav spans full width by default (good for small screens) */
 nav {
-  flex: 1 1 100%;
+  flex: 1 1 100%;	/* flex-grow: 1 is If there’s extra room, I’ll take it.
+						This lets the nav expand and use available space. */
+					/* flex-shrink: 1 is If space is tight, I can shrink.
+						Nav won’t force overflow; it can compress/wrap. */
+					/* flex-basis: 100% is My default starting size is a full row.
+					This is the key: it makes nav naturally drop to its own line under the title/image when the layout wraps */
 }
 
 /* Nav list becomes flex */
 nav ul {
-  list-style: none;
+  list-style: none; /* remove bullets from the <ul> */
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: flex;	/* turns the <ul> into a flex container and all <li> flex items */
+  flex-wrap: wrap;	/* Whether flex items are allowed to move onto multiple lines on small screens */ 
   gap: .75rem;
 }
 
@@ -168,7 +181,7 @@ nav li {
 
 /* Make nav links feel like buttons */
 nav a {
-  display: block;
+  display: block;	
   text-decoration: none;
   padding: .45rem .85rem;
   border-radius: 8px;
@@ -177,57 +190,67 @@ nav a {
 
 /* space sections nicely */
 main {
-  display: flex;
-  flex-direction: column;
+  display: flex;	/* This turns <main> into a flex container this allows to use other flex features */
+  flex-direction: column; /* so children tags are stacked top-to-bottom or veritically */
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
 
 /* SMALL (phones) */
-@media (max-width: 600px) {
+@media (max-width: 600px) {	/* If the viewport is 600px wide or smaller, apply these overrides */
   header {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: column; /* so children tags are stacked top-to-bottom or veritically */
+    align-items: flex-start; /* align items to the left instead of centered */
   }
 
   .header-art {
-    max-width: none;
-    width: 100%;
+    max-width: none;	/* removes the desktop cap (320px) so it can expand. */
+    width: 100%;	/* makes the image take the full width of the screen */
   }
 
   nav ul {
-    flex-direction: column;
-    width: 100%;
+    flex-direction: column;	/* so children tags are stacked top-to-bottom or veritically */
+    width: 100%;	/* makes the image take the full width of the screen */
   }
 
   nav a {
-    width: 100%;
+    width: 100%;	/* makes the image take the full width of the screen */
   }
 }
 
-/* MEDIUM (tablets) */
-@media (min-width: 601px) and (max-width: 900px) {
+/* MEDIUM (tablets) */	
+@media (min-width: 601px) and (max-width: 900px) {	/* If the viewport is between 601px and 900px, apply these */
   .header-art {
-    max-width: 280px;
+    max-width: 280px;	/* smaller max width for medium screens */
   }
 
   nav ul {
-    justify-content: flex-start;
+    justify-content: flex-start; /* justify-content controls alignment along the main axis (row direction) 
+									and flex-start alligns items to the left */
   }
 }
 
 /* LARGE (desktop) */
-@media (min-width: 901px) {
+@media (min-width: 901px) {	/* If the viewport is 901px or wider, use your desktop layout */
   header {
-    flex-wrap: nowrap;
+    flex-wrap: nowrap;	/* Prevents header items from wrapping to a second line */
   }
 
   /* Put image on the right, title on left, nav on right */
-  .header-art { order: 3; }
-  header h1     { order: 1; }
-  nav           { order: 2; flex: 0 1 auto; }
+  /* order lets you rearrange items without changing your HTML.
+	 Flex items are displayed from lowest order to highest: 1, 2, 3 */
+  .header-art { order: 3; }		/* it appears last in the header row or far right*/
+  header h1     { order: 1; }	/* it appears first in the header row or far left*/
+  nav           { order: 2; flex: 0 1 auto; }	/* it appears between the title and the image */
+  												/*	flex-grow: 0 is nav does not expand to fill all extra space
+													flex-shrink: 1 is nav can shrink if needed
+													flex-basis: auto is nav sizes to its content (the width of the menu)
+													Why: So nav can sit inline nicely instead of forcing a new line. */
 
   nav ul {
-    justify-content: flex-end;
+    justify-content: flex-end;	/* justify-content aligns items along the main axis (on desktop it’s a row). */
+								/* flex-end pushes the <li> items to the right side of the nav */ 
+								/* Why: On desktop you want the menu items aligned right, which looks clean 
+										and common in website headers */ 
   }
 }
